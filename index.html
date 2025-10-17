@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L O C Y | Yakında Geliyor</title>
+    <!-- Tailwind CSS Yüklemesi -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Ikon Kütüphanesi -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Modern ve Keskin Font: Exo 2 (Diğer metinler için) */
+        @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&display=swap');
+        /* İstenen LOGO Fontu: Quicksand (Tüm ağırlıkları çekildi) */
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            /* YENİ SİHİRLİ VE AKIŞKAN MOR GRADYAN ARKA PLAN (Daha canlı ve büyük) */
+            background: linear-gradient(
+                270deg, 
+                #4B0C57,    /* Koyu Mor Başlangıç */
+                #840F96,    /* Ana Mor */
+                #D24BFF,    /* Parlak Mor */
+                #FF00FF,    /* Luminous Magenta */
+                #00FFFF,    /* Subtle Cyan Glow (Kontrast) */
+                #5E0B6E,    /* Koyu Mor Tonu */
+                #C145D0     /* Magenta Bitiş */
+            );
+            background-size: 600% 600%; /* Daha büyük boyut = daha yumuşak ve buğulu geçiş */
+            /* 18 saniyede yumuşak (ease-in-out) ve sürekli hareket */
+            animation: magicFlux 18s ease-in-out infinite; 
+            min-height: 100vh; 
+        }
+        
+        /* Animasyon keyframeleri: Gradyanı daha karmaşık ve dinamik hareket ettirir */
+        @keyframes magicFlux {
+            0% {
+                background-position: 0% 50%; /* Sol Orta */
+            }
+            30% {
+                background-position: 100% 0%; /* Sağ Üst */
+            }
+            60% {
+                background-position: 0% 100%; /* Sol Alt */
+            }
+            80% {
+                background-position: 50% 50%; /* Merkezlenme ve Parlama */
+            }
+            100% {
+                background-position: 0% 50%; /* Başa Dönüş */
+            }
+        }
+        
+        /* LOCY'nin Ana Mor Rengi */
+        .color-primary {
+            color: #840F96;
+        }
+        .bg-primary {
+            background-color: #840F96;
+        }
+        
+         /* LOCY Logosu için özel stil */
+        .locy-logo {
+            font-family: 'Quicksand', sans-serif;
+            letter-spacing: 0.2em;
+            margin-right: -0.5em; 
+        }
+
+        /* SİHİRLİ CAM KART STİLİ (Sadece görsel efektler kaldı) */
+        .card-container {
+            /* Yarı şeffaf beyaz arka plan */
+            background-color: rgba(255, 255, 255, 0.9); 
+            /* Buzlu cam efekti */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px); /* Safari desteği */
+            border-radius: 1.5rem; /* rounded-2xl */
+            /* Padding artık HTML sınıfı olarak yönetiliyor */
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.1); /* Hafif gölge */
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Hafif bir çerçeve */
+            z-index: 10;
+        }
+
+        /* Giriş Animasyonu */
+        .animate-in {
+            animation: fadeInScale 1s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Buton Stili ve Efekti */
+        .cta-button {
+            transition: all 0.3s ease;
+            transform: translateZ(0);
+        }
+        .cta-button:hover {
+            box-shadow: 0 15px 25px -5px rgba(132, 15, 150, 0.7);
+            transform: translateY(-2px) scale(1.02) translateZ(10px);
+        }
+        .cta-button:active {
+            transform: translateY(0) scale(0.99);
+            box-shadow: 0 5px 15px -3px rgba(132, 15, 150, 0.5);
+        }
+         /* Mesaj kutusu için daha keskin stil */
+        .message-box-style {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Ana Konteyner - Responsive Padding eklendi: p-6 (mobil) -> sm:p-10 -> md:p-12 (desktop) -->
+    <div class="max-w-xl w-full text-center animate-in shadow-xl card-container p-6 sm:p-10 md:p-12">
+        
+        <!-- Logo ve Başlık -->
+        <header class="mb-8 sm:mb-10">
+            <!-- LOCY Logo: text-5xl (mobil) -> sm:text-7xl (desktop) -->
+            <div class="text-5xl sm:text-7xl color-primary mb-2 leading-none locy-logo font-light" style="margin-bottom: 0.5rem;">
+                L O C Y
+            </div>
+            <!-- Başlık boyutu: text-xl (mobil) -> md:text-4xl (desktop) -->
+            <h1 class="text-xl md:text-4xl font-extralight text-gray-700 uppercase tracking-widest mt-2" style="letter-spacing: 0.3em;">
+                Şehrin Yeni Keşif Rotası
+            </h1>
+        </header>
+
+        <!-- Açıklama Metni -->
+        <section class="mb-8 sm:mb-10">
+            <!-- Başlık boyutu: text-3xl (mobil) -> sm:text-4xl (desktop) -->
+            <h2 class="text-3xl sm:text-4xl font-bold color-primary mb-4">
+                YAKINDA GELİYORUZ
+            </h2>
+            <!-- Metin boyutu: text-lg (mobil) -> md:text-2xl (desktop) -->
+            <p class="text-lg md:text-2xl text-gray-700 leading-relaxed font-normal">
+                En gözde mekanlar, anlık rezervasyonlar ve kişiselleştirilmiş sosyal akışınız tek uygulamada. 
+                Sizi bekletmeyeceğiz.
+            </p>
+        </section>
+
+        <!-- E-posta Formu -->
+        <section class="mt-6 sm:mt-8">
+            <!-- Başlık boyutu: text-lg (mobil) -> sm:text-xl (desktop) -->
+            <h3 class="text-lg sm:text-xl font-semibold mb-4 text-gray-800">
+                Lansman Duyurularını Kaçırmayın!
+            </h3>
+            
+            <!-- Flexbox: flex-col (mobil) -> sm:flex-row (desktop) ve gap-3 (mobil) -> sm:gap-4 (desktop) -->
+            <form id="emailForm" action="https://formspree.io/f/manpvawq" method="POST" class="flex flex-col sm:flex-row gap-3 sm:gap-4 max-w-md mx-auto">
+                <input 
+                    type="email" 
+                    id="emailInput"
+                    name="_replyto" 
+                    placeholder="E-posta adresiniz" 
+                    required
+                    class="flex-grow p-4 border-2 border-gray-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary transition duration-300 placeholder-gray-400 font-normal shadow-inner"
+                >
+                <button 
+                    type="submit" 
+                    class="cta-button bg-primary text-white font-bold text-lg py-4 px-8 rounded-xl flex-shrink-0 flex items-center justify-center space-x-2 shadow-xl"
+                >
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Kaydol</span>
+                </button>
+                
+                <input type="hidden" name="_next" value="?success=true" />
+            </form>
+            
+            <!-- Başarı/Hata Mesaj Kutusu -->
+            <div id="messageBox" class="mt-3 sm:mt-4 p-4 text-sm sm:text-base rounded-xl hidden transition duration-300 max-w-md mx-auto font-medium message-box-style"></div>
+
+        </section>
+        
+        <!-- Sosyal Medya İkonları -->
+        <footer class="mt-8 pt-4 border-t border-gray-200">
+            <p class="text-base text-gray-500 mb-3">Bizi Takip Edin</p>
+            <div class="flex justify-center space-x-6">
+                <!-- INSTAGRAM LİNKİ GÜNCELLENDİ -->
+                <a href="https://www.instagram.com/locyturkiye/" target="_blank" class="color-primary hover:text-primary/70 transition duration-200 text-3xl" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+             
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        // Formspree Entegrasyonu için JavaScript güncellendi.
+        const form = document.getElementById('emailForm');
+        const messageBox = document.getElementById('messageBox');
+        const submitButton = form.querySelector('button[type="submit"]');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const originalText = submitButton.innerHTML;
+            const emailInput = document.getElementById('emailInput');
+
+            // Yükleniyor durumunu ayarla
+            submitButton.disabled = true;
+            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> KAYDOLUNUYOR...';
+            messageBox.classList.add('hidden', 'bg-green-100', 'text-green-800', 'bg-red-100', 'text-red-800');
+            messageBox.textContent = '';
+
+            try {
+                // Formspree uç noktasına AJAX isteği gönder
+                const response = await fetch(form.action, {
+                    method: form.method,
+                    body: new FormData(form),
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    // Başarılı gönderim
+                    messageBox.classList.remove('hidden');
+                    messageBox.classList.add('bg-green-100', 'text-green-800');
+                    messageBox.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Başarılı! Lansman haberlerini e-posta adresinize göndereceğiz.';
+                    
+                    // Formu devre dışı bırak
+                    emailInput.value = '';
+                    emailInput.disabled = true;
+                    submitButton.disabled = true;
+                    submitButton.innerHTML = '<i class="fas fa-heart mr-2"></i> TEŞEKKÜRLER!';
+                } else {
+                    // Hata durumunda Formspree yanıtını kontrol et
+                    const data = await response.json();
+                    let errorMessage = 'Hata! Kayıt sırasında bir sorun oluştu.';
+                    if (data && data.errors) {
+                        errorMessage = data.errors.map(err => err.message).join(', ');
+                    }
+
+                    messageBox.classList.remove('hidden');
+                    messageBox.classList.add('bg-red-100', 'text-red-800');
+                    messageBox.innerHTML = `<i class="fas fa-exclamation-triangle mr-2"></i> ${errorMessage}`;
+                    
+                    // Butonu tekrar etkinleştir
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = originalText;
+                }
+            } catch (error) {
+                // Ağ hatası
+                console.error("Form Gönderim Hatası:", error);
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-100', 'text-red-800');
+                messageBox.innerHTML = '<i class="fas fa-exclamation-triangle mr-2"></i> Ağ hatası oluştu, lütfen internet bağlantınızı kontrol edin.';
+                
+                // Butonu tekrar etkinleştir
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalText;
+            }
+        });
+    </script>
+</body>
+</html>
